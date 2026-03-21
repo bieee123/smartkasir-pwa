@@ -1,9 +1,10 @@
 <?php
 
 use App\Http\Controllers\CategoryController;
-use App\Http\Controllers\ProductController;
 use App\Http\Controllers\POSController;
+use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ReportController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -37,6 +38,11 @@ Route::middleware('auth')->group(function () {
     Route::post('/pos/remove', [POSController::class, 'removeFromCart'])->name('pos.remove');
     Route::post('/pos/clear', [POSController::class, 'clearCart'])->name('pos.clear');
     Route::post('/pos/checkout', [POSController::class, 'checkout'])->name('pos.checkout');
+
+    // Reporting System
+    Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
+    Route::get('/reports/daily', [ReportController::class, 'daily'])->name('reports.daily');
+    Route::get('/reports/range', [ReportController::class, 'range'])->name('reports.range');
 });
 
-require __DIR__ . '/auth.php';
+require __DIR__.'/auth.php';
