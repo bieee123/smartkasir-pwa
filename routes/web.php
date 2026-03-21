@@ -6,6 +6,7 @@ use App\Http\Controllers\POSController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReportController;
+use App\Http\Controllers\ReportExportController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
@@ -51,6 +52,14 @@ Route::middleware('auth')->group(function () {
     Route::get('/reports', [ReportController::class, 'index'])->name('reports.index');
     Route::get('/reports/daily', [ReportController::class, 'daily'])->name('reports.daily');
     Route::get('/reports/range', [ReportController::class, 'range'])->name('reports.range');
+
+    // Export System (Admin Only)
+    Route::middleware('role:admin')->group(function () {
+        Route::get('/reports/settings', [ReportExportController::class, 'settings'])->name('reports.settings');
+        Route::post('/reports/settings', [ReportExportController::class, 'saveSettings'])->name('reports.settings.save');
+        Route::get('/reports/export/pdf', [ReportExportController::class, 'exportPdf'])->name('reports.export.pdf');
+        Route::get('/reports/export/excel', [ReportExportController::class, 'exportExcel'])->name('reports.export.excel');
+    });
 
     // User Management (Admin Only)
     Route::middleware('role:admin')->group(function () {

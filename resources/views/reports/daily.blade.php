@@ -5,6 +5,34 @@
                 {{ __('Laporan Harian') }}
             </h2>
             <div class="flex gap-2">
+                @if(auth()->user()->isAdmin())
+                    <a href="{{ route('reports.settings') }}" 
+                       class="bg-gray-600 hover:bg-gray-700 text-white font-medium py-2 px-4 rounded-lg transition duration-200">
+                        ⚙️ Pengaturan
+                    </a>
+                    <form action="{{ route('reports.export.pdf') }}" method="GET" target="_blank" class="inline">
+                        <input type="hidden" name="start_date" value="{{ $selectedDate }}">
+                        <input type="hidden" name="end_date" value="{{ $selectedDate }}">
+                        <button type="submit" 
+                                class="bg-red-600 hover:bg-red-700 text-white font-medium py-2 px-4 rounded-lg transition duration-200 flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                            PDF
+                        </button>
+                    </form>
+                    <form action="{{ route('reports.export.excel') }}" method="GET" class="inline">
+                        <input type="hidden" name="start_date" value="{{ $selectedDate }}">
+                        <input type="hidden" name="end_date" value="{{ $selectedDate }}">
+                        <button type="submit" 
+                                class="bg-green-600 hover:bg-green-700 text-white font-medium py-2 px-4 rounded-lg transition duration-200 flex items-center gap-2">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                            </svg>
+                            Excel
+                        </button>
+                    </form>
+                @endif
                 <a href="{{ route('reports.index') }}" 
                    class="bg-gray-600 hover:bg-gray-700 text-white font-medium py-2 px-4 rounded-lg transition duration-200">
                     ← Kembali
