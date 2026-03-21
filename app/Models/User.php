@@ -24,6 +24,7 @@ class User extends Authenticatable
         'email',
         'password',
         'business_id',
+        'role',
     ];
 
     /**
@@ -55,5 +56,45 @@ class User extends Authenticatable
     public function business(): BelongsTo
     {
         return $this->belongsTo(Business::class);
+    }
+
+    /**
+     * Check if user is admin.
+     */
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
+    }
+
+    /**
+     * Check if user is cashier.
+     */
+    public function isCashier(): bool
+    {
+        return $this->role === 'cashier';
+    }
+
+    /**
+     * Check if user can manage users (admin only).
+     */
+    public function canManageUsers(): bool
+    {
+        return $this->isAdmin();
+    }
+
+    /**
+     * Check if user can access reports (admin only, optional).
+     */
+    public function canAccessReports(): bool
+    {
+        return $this->isAdmin();
+    }
+
+    /**
+     * Check if user can use POS (both admin and cashier).
+     */
+    public function canUsePOS(): bool
+    {
+        return true; // Both roles can use POS
     }
 }
