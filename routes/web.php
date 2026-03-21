@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\CategoryController;
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\POSController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ProfileController;
@@ -12,9 +13,15 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+Route::get('/dashboard', [DashboardController::class, 'index'])
+    ->middleware(['auth', 'verified'])
+    ->name('dashboard');
+
+// Dashboard API endpoints
+Route::middleware('auth')->group(function () {
+    Route::get('/api/dashboard/sales', [DashboardController::class, 'salesData'])->name('api.dashboard.sales');
+    Route::get('/api/dashboard/top-products', [DashboardController::class, 'topProducts'])->name('api.dashboard.top-products');
+});
 
 Route::get('/offline', function () {
     return view('offline');
